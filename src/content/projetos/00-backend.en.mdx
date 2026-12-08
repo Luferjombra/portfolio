@@ -1,0 +1,27 @@
+## Problem
+
+Every later stage of Farol depends on real, fresh job posts. I needed ingestion that runs on its own, never duplicates data and keeps going when a source goes down.
+
+## Architecture
+
+- **API** in FastAPI, deployed on Render.
+- **Worker** with arq and Redis, collecting twice a day with up to 3 retries.
+- **Postgres** on Supabase, with pgvector already enabled for stage 03.
+
+## Decisions and trade-offs
+
+- **Idempotency via the `(source, external_id)` key**: running collection twice creates no duplicates.
+- **Per-source failure isolation**: a source outage becomes a log warning, not a lost run.
+- **Worker separate from the API**: one more service to run, in exchange for collection never competing with requests.
+
+## Metrics
+
+_To be filled in at the end of the stage: jobs collected, duplicates avoided, failures per source._
+
+## Demo
+
+<VagasDemo locale="en" />
+
+## What I would do differently
+
+_To be filled in at the end of the stage._

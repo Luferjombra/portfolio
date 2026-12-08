@@ -1,0 +1,27 @@
+## Problema
+
+Todas as etapas seguintes do Farol dependem de vagas reais e atualizadas. Eu precisava de uma ingestão que rodasse sozinha, não duplicasse dados e não parasse quando uma fonte saísse do ar.
+
+## Arquitetura
+
+- **API** em FastAPI, publicada no Render.
+- **Worker** com arq e Redis, coletando duas vezes por dia com até 3 tentativas.
+- **Postgres** no Supabase, com pgvector já habilitado para a etapa 03.
+
+## Decisões e trade-offs
+
+- **Idempotência pela chave `(fonte, id_externo)`**: rodar a coleta duas vezes não cria duplicatas.
+- **Falha isolada por fonte**: uma API fora do ar vira um aviso no log, não uma coleta perdida.
+- **Worker separado da API**: mais um serviço para operar, em troca de a coleta nunca disputar recursos com as requisições.
+
+## Métricas
+
+_A preencher ao fim da etapa: vagas coletadas, taxa de duplicatas evitadas, falhas por fonte._
+
+## Demo
+
+<VagasDemo locale="pt" />
+
+## O que eu faria diferente
+
+_A preencher ao fim da etapa._
