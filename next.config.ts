@@ -1,8 +1,8 @@
-import createMDX from "@next/mdx";
+import { withContentCollections } from "@content-collections/next";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  pageExtensions: ["ts", "tsx", "md", "mdx"],
+  poweredByHeader: false,
 };
 
-export default createMDX({})(nextConfig);
+export default withContentCollections(nextConfig);

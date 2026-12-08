@@ -1,0 +1,4 @@
+[
+  {"id": 1, "source": "remotive", "title": "Senior AI Engineer", "company": "Sample Co.", "location": "Worldwide", "url": "https://remotive.com", "published_at": null, "is_active": true},
+  {"id": 2, "source": "greenhouse:sample", "title": "Applied AI Engineer", "company": "Sample Inc.", "location": "Remote - Brazil", "url": "https://www.greenhouse.com", "published_at": null, "is_active": true}
+]

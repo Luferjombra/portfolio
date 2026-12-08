@@ -1,32 +1,46 @@
 import type { Locale } from "./config";
 
 const pt = {
-  nav: { home: "Início", projects: "Projetos", metrics: "Métricas", about: "Sobre" },
+  meta: {
+    title: "Engenharia de IA · Portfólio",
+    description:
+      "Projetos de engenharia de IA construídos como camadas do Farol, um copiloto de carreira com IA.",
+  },
+  nav: { label: "Navegação principal", projects: "Projetos", metrics: "Métricas", about: "Sobre", skip: "Pular para o conteúdo", switchTo: "Read in English" },
   home: {
     kicker: "Engenharia de IA",
     title: "Eu construo sistemas de IA que vão para produção.",
-    lead: "Este portfólio acompanha o Farol, um copiloto de carreira com IA que construí etapa por etapa: de uma API de ingestão de vagas até agentes, avaliação, segurança, serving e fine-tuning.",
+    lead: "Este portfólio acompanha o Farol, um copiloto de carreira com IA que construo etapa por etapa: de uma API de ingestão de vagas até agentes, avaliação, segurança e operação.",
     ctaProjects: "Ver os projetos",
     ctaAbout: "Sobre mim",
-    featured: "Projetos em destaque",
+    latest: "Estudos de caso",
   },
   projects: {
     title: "Projetos",
-    lead: "Onze projetos, um por etapa do roadmap, todos camadas do mesmo produto.",
+    lead: "Cada etapa do roadmap vira uma camada do mesmo produto. Os estudos de caso aparecem conforme as etapas terminam.",
+    roadmap: "Roadmap do Farol",
     stage: "Etapa",
-    status: { done: "Concluído", doing: "Em andamento", planned: "Planejado" },
-    soon: "Este estudo de caso será publicado quando a etapa for concluída.",
-    repo: "Ver o código",
-    metric: "Métrica principal",
+    status: { published: "Publicado", inProgress: "Em andamento", planned: "Planejado" },
+    code: "Ver o código desta etapa",
+    video: "Ver o vídeo",
+    tldr: "Em números",
   },
   metrics: {
     title: "Métricas",
-    lead: "Resultados atuais dos evals do Farol, atualizados pelo CI a cada mudança. Este painel entra no ar com a etapa 06.",
+    lead: "Resultados atuais dos evals do Farol, gerados pelo CI a cada mudança.",
+    empty: "O painel entra no ar quando os evals começarem, na etapa 02.",
+    updated: "Atualizado em",
   },
   about: {
     title: "Sobre",
     lead: "Engenheiro de software focado em engenharia de IA: backend, LLMs, RAG, agentes e operação em produção.",
     links: "Contato e links",
+  },
+  notFound: { title: "Página não encontrada", back: "Voltar ao início" },
+  demo: {
+    loading: "Carregando vagas…",
+    error: "A demo não respondeu agora. Tente de novo em instantes.",
+    sample: "Mostrando uma amostra gravada enquanto a API ao vivo não responde.",
   },
   footer: "Feito com Next.js e FastAPI. Código aberto no GitHub.",
 };
@@ -34,32 +48,45 @@ const pt = {
 export type Dictionary = typeof pt;
 
 const en: Dictionary = {
-  nav: { home: "Home", projects: "Projects", metrics: "Metrics", about: "About" },
+  meta: {
+    title: "AI Engineering · Portfolio",
+    description: "AI engineering projects built as layers of Farol, an AI career copilot.",
+  },
+  nav: { label: "Main navigation", projects: "Projects", metrics: "Metrics", about: "About", skip: "Skip to content", switchTo: "Ler em português" },
   home: {
     kicker: "AI Engineering",
     title: "I build AI systems that ship to production.",
-    lead: "This portfolio follows Farol, an AI career copilot I built layer by layer: from a job-ingestion API to agents, evaluation, security, serving and fine-tuning.",
+    lead: "This portfolio follows Farol, an AI career copilot I build stage by stage: from a job-ingestion API to agents, evaluation, security and operations.",
     ctaProjects: "See the projects",
     ctaAbout: "About me",
-    featured: "Featured projects",
+    latest: "Case studies",
   },
   projects: {
     title: "Projects",
-    lead: "Eleven projects, one per roadmap stage, all layers of the same product.",
+    lead: "Each roadmap stage becomes a layer of the same product. Case studies appear as stages are completed.",
+    roadmap: "Farol roadmap",
     stage: "Stage",
-    status: { done: "Done", doing: "In progress", planned: "Planned" },
-    soon: "This case study will be published when the stage is complete.",
-    repo: "See the code",
-    metric: "Key metric",
+    status: { published: "Published", inProgress: "In progress", planned: "Planned" },
+    code: "See the code for this stage",
+    video: "Watch the video",
+    tldr: "In numbers",
   },
   metrics: {
     title: "Metrics",
-    lead: "Current eval results for Farol, updated by CI on every change. This dashboard goes live with stage 06.",
+    lead: "Current Farol eval results, produced by CI on every change.",
+    empty: "The dashboard goes live when evals start, in stage 02.",
+    updated: "Updated on",
   },
   about: {
     title: "About",
     lead: "Software engineer focused on AI engineering: backend, LLMs, RAG, agents and production operations.",
     links: "Contact and links",
+  },
+  notFound: { title: "Page not found", back: "Back to home" },
+  demo: {
+    loading: "Loading jobs…",
+    error: "The demo did not respond right now. Try again shortly.",
+    sample: "Showing a recorded sample while the live API does not respond.",
   },
   footer: "Built with Next.js and FastAPI. Open source on GitHub.",
 };

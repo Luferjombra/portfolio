@@ -1,0 +1,39 @@
+---
+stage: "00"
+title: Job ingestion API
+summary: FastAPI and a queue on Postgres itself collect jobs from public sources without duplicates, and keep going when a source fails.
+publishedAt: 2026-12-08
+tldr: []
+code: https://github.com/Luferjombra/farol/tree/main/packages/core
+demo: jobs
+---
+
+## Problem
+
+Every later stage of Farol depends on real, fresh job posts. I needed ingestion that runs on its own, never duplicates data, notices closed posts and keeps going when a source goes down.
+
+## Architecture
+
+- **API** in FastAPI, a single Render service.
+- **Queue on Postgres** with Procrastinate: collection twice a day, with retries. No Redis.
+- **Supabase Postgres**, migrations versioned with the Supabase CLI and RLS on every table.
+
+## Decisions and trade-offs
+
+- **Idempotency via the `(source, external_id)` key** plus a content hash: running collection twice duplicates nothing, and later stages reprocess only what changed.
+- **Per-source failure isolation**: every run is recorded; only a total outage triggers a retry.
+- **Queue on Postgres instead of Redis**: one less service to pay for and run, with jobs queryable next to the data.
+
+## Metrics
+
+_To be filled in at the end of the stage: jobs collected, closed posts detected, failures per source._
+
+## Demo
+
+<JobsDemo />
+
+Data from the public APIs of [Remotive](https://remotive.com) and Greenhouse.
+
+## What I would do differently
+
+_To be filled in at the end of the stage._

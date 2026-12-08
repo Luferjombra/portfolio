@@ -1,52 +1,55 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Geist } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
-import { isLocale, locales } from "@/i18n/config";
+import { SiteNav } from "@/components/site-nav";
+import { htmlLang, isLocale, locales } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
+import { localizedAlternates } from "@/lib/metadata";
+import { siteUrl } from "@/lib/site";
 
-const geist = Geist({ subsets: ["latin"] });
-
-export const metadata: Metadata = {
-  title: { default: "Portfólio · Engenharia de IA", template: "%s · Engenharia de IA" },
-  description: "Projetos de engenharia de IA construídos como camadas do Farol, um copiloto de carreira.",
-};
+const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const t = dictionaries[locale].meta;
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { default: t.title, template: `%s · ${t.title}` },
+    description: t.description,
+    alternates: localizedAlternates(locale),
+    openGraph: { type: "website", locale: htmlLang[locale], title: t.title, description: t.description },
+  };
+}
+
+export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = dictionaries[locale];
-  const other = locale === "pt" ? "en" : "pt";
 
   return (
-    <html lang={locale === "pt" ? "pt-BR" : "en"}>
-      <body className={`${geist.className} antialiased`}>
-        <header className="mx-auto flex max-w-3xl items-center justify-between px-6 py-6">
+    <html lang={htmlLang[locale]} className={`${sans.variable} ${mono.variable}`}>
+      <body className="font-sans antialiased">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-black">
+          {t.nav.skip}
+        </a>
+        <header className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-6 py-6">
           <Link href={`/${locale}`} className="font-semibold">
-            Farol<span className="text-teal-600">.</span>
+            Farol<span className="text-teal-700 dark:text-teal-400">.</span>
           </Link>
-          <nav className="flex gap-5 text-sm">
-            <Link href={`/${locale}/projetos`}>{t.nav.projects}</Link>
-            <Link href={`/${locale}/metricas`}>{t.nav.metrics}</Link>
-            <Link href={`/${locale}/sobre`}>{t.nav.about}</Link>
-            <Link href={`/${other}`} className="uppercase text-neutral-500">
-              {other}
-            </Link>
-          </nav>
+          <SiteNav locale={locale} t={t.nav} />
         </header>
-        <main className="mx-auto max-w-3xl px-6 pb-24">{children}</main>
-        <footer className="mx-auto max-w-3xl px-6 pb-10 text-xs text-neutral-500">{t.footer}</footer>
+        <main id="main" className="mx-auto max-w-3xl px-6 pb-24">
+          {children}
+        </main>
+        <footer className="mx-auto max-w-3xl px-6 pb-10 text-xs text-neutral-600 dark:text-neutral-400">{t.footer}</footer>
       </body>
     </html>
   );

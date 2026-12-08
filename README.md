@@ -1,12 +1,14 @@
-# Portfólio de engenharia de IA
+# AI Engineering portfolio
 
-Site do portfólio, em português e inglês, que mostra cada etapa do roadmap **Engenharia de IA** como um estudo de caso do [Farol](https://github.com/Luferjombra/farol).
+Bilingual (Portuguese and English) portfolio that tells each stage of the *AI Engineering* roadmap as a case study of [Farol](https://github.com/Luferjombra/farol), an AI career copilot built one layer at a time.
 
-- Next.js 15 (App Router), Tailwind e MDX, publicado na Vercel.
-- Rotas `/pt` e `/en`; a raiz redireciona pelo idioma do navegador.
-- As demos ao vivo chamam a Farol API pela variável `NEXT_PUBLIC_FAROL_API_URL`.
+- **Next.js 16** (App Router), Tailwind 4, deployed on Vercel.
+- **Content Collections**: one MDX file per case study and language, validated with Zod at build time. The build fails if a case study lacks one of the two languages.
+- **i18n without a library**: `/pt` and `/en` routes, `proxy.ts` picks the language from `Accept-Language`, hreflang alternates, sitemap and localized 404.
+- **Live demos** go through `/api/jobs`, a server route that calls the Farol API with a timeout, a 5-minute cache and a recorded fallback.
+- **Metrics** come from `src/data/metrics.json`, published by Farol's eval CI. No number is typed by hand.
 
-## Rodando
+## Run
 
 ```bash
 npm install
@@ -14,12 +16,23 @@ cp .env.example .env.local
 npm run dev
 ```
 
-## Publicando um estudo de caso
+## Quality
 
-1. Em `src/content/projetos.ts`, mude o `status` da etapa e marque `temEstudo: true`.
-2. Escreva `src/content/projetos/<slug>.pt.mdx` e `<slug>.en.mdx` seguindo o modelo da etapa 00: problema, arquitetura, decisões, métricas, demo, o que eu faria diferente.
-3. Preencha `metrica` com o número medido.
+```bash
+npm run lint && npm run typecheck && npm run build
+npm run test:e2e   # Playwright: every page in both languages, axe accessibility, links, demo fallback
+```
+
+## Publish a case study
+
+1. Write `content/case-studies/<slug>.pt.mdx` and `<slug>.en.mdx` with the frontmatter of stage 00: `stage`, `title`, `summary`, `publishedAt`, `tldr` (three numbers: quality vs a baseline, latency, cost), `code` (link to the stage's tag or PR), optional `video` and `demo`.
+2. Body template: problem, architecture, decisions and trade-offs, metrics, demo, what I would do differently.
+3. Mark the stage as done in `src/lib/stages.ts` (remove `inProgress`).
 
 ## Deploy
 
-Importe o repositório na Vercel e configure `NEXT_PUBLIC_FAROL_API_URL`.
+Import the repository in Vercel and set `NEXT_PUBLIC_SITE_URL`, `FAROL_API_URL` and `FAROL_API_KEY`.
+
+## License
+
+MIT

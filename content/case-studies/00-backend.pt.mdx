@@ -1,0 +1,39 @@
+---
+stage: "00"
+title: API de ingestão de vagas
+summary: FastAPI e uma fila no próprio Postgres coletam vagas de fontes públicas sem duplicar e sem parar quando uma fonte cai.
+publishedAt: 2026-12-08
+tldr: []
+code: https://github.com/Luferjombra/farol/tree/main/packages/core
+demo: jobs
+---
+
+## Problema
+
+Todas as etapas seguintes do Farol dependem de vagas reais e atualizadas. Eu precisava de uma ingestão que rodasse sozinha, não duplicasse dados, percebesse vagas encerradas e continuasse quando uma fonte saísse do ar.
+
+## Arquitetura
+
+- **API** em FastAPI, num único serviço no Render.
+- **Fila no próprio Postgres** com Procrastinate: coleta agendada duas vezes por dia, com novas tentativas. Sem Redis.
+- **Postgres no Supabase**, com migrações versionadas pela Supabase CLI e RLS em todas as tabelas.
+
+## Decisões e trade-offs
+
+- **Idempotência pela chave `(source, external_id)`** e um hash do conteúdo: rodar a coleta duas vezes não duplica nada, e as próximas etapas só reprocessam o que mudou.
+- **Falha isolada por fonte**: cada execução fica registrada; só uma queda total aciona nova tentativa.
+- **Fila no Postgres em vez de Redis**: um serviço a menos para pagar e operar, com os jobs consultáveis ao lado dos dados.
+
+## Métricas
+
+_A preencher ao fim da etapa: vagas coletadas, vagas encerradas detectadas, falhas por fonte._
+
+## Demo
+
+<JobsDemo />
+
+Dados das APIs públicas da [Remotive](https://remotive.com) e do Greenhouse.
+
+## O que eu faria diferente
+
+_A preencher ao fim da etapa._
